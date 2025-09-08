@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="el" data-theme="light">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title> Προβολή Προφίλ</title>
+
+    <!-- Early theme init -->
+    <script>
+      (function () {
+        var saved = localStorage.getItem('theme');
+        if (!saved) {
+          saved = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.setAttribute('data-theme', saved);
+      })();
+    </script>
+
+    <link rel="stylesheet" href="styles.css" />
+    <meta name="color-scheme" content="light dark">
+</head>
+<body>
+<header class="site-header">
+    <a href="html1.html" class="logo">Σελίδα Αναπαραγωγής Περιεχομένου Ροής</a>
+    <nav class="nav">
+      <a href="index.php">Αρχική</a>
+      <a href="index.php?page=help">Βοήθεια</a>
+      <a href="html1.html" >Σκοπός &amp; Εγγραφή</a>
+
+      <?php if (isAuthenticated()): ?>
+        <a href="index.php?page=profile&username=<?= urlencode(currentUsername() ?? 'demo') ?>">Προφίλ</a>
+        <a href="lists.php">Λίστες</a>
+        <a href="export_yaml.php" target="_blank">Open Data (YAML)</a>
+        <a href="index.php?page=logout" class="danger">Αποσύνδεση</a>
+      <?php else: ?>
+        <a href="index.php?page=profile">Προβολή Προφίλ</a>
+        <a href="index.php?page=login" class="primary">Σύνδεση</a>
+      <?php endif; ?>
+    </nav>
+    <button id="theme-toggle" class="theme-toggle" aria-pressed="false" title="Εναλλαγή θέματος">
+      <span class="icon" aria-hidden="true"></span>
+      <span class="label">Theme</span>
+    </button>
+    </header>
+
+    <main class="container">
+    <h1>Προφίλ</h1>
+    <p>Δώσε το <strong>username</strong> σου και επίλεξε ενέργεια:</p>
+
+    <form action="profil.php" method="GET" class="card" style="margin-bottom:0.75rem">
+    <label>Username
+      <input type="text" name="username" required minlength="3" maxlength="50" placeholder="π.χ. giotis">
+    </label>
+    <div class="actions" style="margin-top:0.5rem">
+      <button type="submit" class="btn">Προβολή προφίλ</button>
+    </div>
+  </form>
+  
+  <form action="edit_user.php" method="GET" class="card" style="margin-bottom:0.75rem">
+    <div class="actions" style="margin-top:0.5rem">
+      <button type="submit" class="btn">Επεξεργασία προφίλ</button>
+    </div>
+  </form>
+
+  <form action="diagrafi.php" method="GET" class="card">
+    <div class="actions" style="margin-top:0.5rem">
+      <button type="submit" class="btn">Διαγραφή προφίλ</button>
+    </div>
+  </form>
+
+  <p style="margin-top:1rem"><a href="html1.html" class="btn btn-secondary">Πίσω στην αρχική</a></p>
+</main>
+
+<!-- Theme toggle script -->
+<script>
+(function () {
+  var html = document.documentElement;
+  var btn  = document.getElementById('theme-toggle');
+  if (!btn) return;
+
+  btn.setAttribute('aria-pressed', String(html.getAttribute('data-theme') === 'dark'));
+
+  btn.addEventListener('click', function () {
+    var now = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    html.setAttribute('data-theme', now);
+    btn.setAttribute('aria-pressed', String(now === 'dark'));
+    localStorage.setItem('theme', now);
+  });
+})();
+</script>
+</body>
+</html>

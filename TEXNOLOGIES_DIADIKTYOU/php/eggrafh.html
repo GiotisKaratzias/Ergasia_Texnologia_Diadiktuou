@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="el" data-theme="light">
+<link rel="stylesheet" href="styles.css">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title> Εγγραφή </title>
+  <link rel="stylesheet" href="styles.css" />
+  <meta name="color-scheme" content="light dark">
+</head>
+<body>
+
+<main class="container">
+    <h1> Εγγραφή </h1>
+    <p class="lede">Συμπληρώστε τα στοιχεία για να εγγραφείτε στη σελίδα.</p>
+
+    <form action = "senddata.php" method="POST">
+        Όνομα: <input type="text" name="firstname" minlength="3" maxlength="30"> <br>
+        Επώνυμο: <input type="text" name="lastname" minlength="3" maxlength="30"> <br>
+        username: <input type="text" name="username" minlength="3" maxlength="30"> <br>
+        eimail: <input type="email" name="email" minlength="3" maxlength="30"> <br>
+        password: <input type="password" name="password" minlength="3" maxlength="30"> <br>
+        <input type="submit" value="Αποστολή">
+         <input type="reset" value="Καθαρισμός">
+    </form>

@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="el" data-theme="light">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title> Σελίδα Αναπαραγωγής Περιεχομένου Ροής</title>
+
+    <!-- Early theme init -->
+    <script>
+      (function () {
+        var saved = localStorage.getItem('theme');
+        if (!saved) {
+          saved = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.setAttribute('data-theme', saved);
+      })();
+    </script>
+
+    <link rel="stylesheet" href="styles.css" />
+    <meta name="color-scheme" content="light dark">
+</head>
+<body>
+    <header class="site-header">
+    <a href="html1.html" class="logo">Σελίδα Αναπαραγωγής Περιεχομένου Ροής</a>
+    <nav class="nav">
+      <a href="index.php">Αρχική</a>
+      <a href="index.php?page=help">Βοήθεια</a>
+      <a href="html1.html" >Σκοπός &amp; Εγγραφή</a>
+
+      <?php if (isAuthenticated()): ?>
+        <a href="index.php?page=profile&username=<?= urlencode(currentUsername() ?? 'demo') ?>">Προφίλ</a>
+        <a href="lists.php">Λίστες</a>
+        <a href="export_yaml.php" target="_blank">Open Data (YAML)</a>
+        <a href="index.php?page=logout" class="danger">Αποσύνδεση</a>
+      <?php else: ?>
+        <a href="index.php?page=profile">Προβολή Προφίλ</a>
+        <a href="index.php?page=login" class="primary">Σύνδεση</a>
+      <?php endif; ?>
+    </nav>
+     <button id="theme-toggle" class="theme-toggle" aria-pressed="false" title="Εναλλαγή θέματος">
+      <span class="icon" aria-hidden="true"></span>
+      <span class="label">Theme</span>
+    </button>
+    </header>
+    
+    <main class="container">
+    <h1>Σκοπός &amp; Εγγραφή</h1>
+    <p class="lede">Ο ιστότοπος σας επιτρέπει να δημιουργείτε και να μοιράζεστε λίστες περιεχομένου ροής και να τις αναπαράγετε απευθείας από το προφίλ σας.</p>
+    
+    <section class="accordion" id="about-accordion">
+      <div class="item">
+        <h2 class="item-title">
+        <button class="accordion-trigger" id="acc-1" aria-controls="panel-1" aria-expanded="true">
+        Σκοπός του ιστοτόπου
+        </button>
+    </h2>
+    <div id="panel-1" class="accordion-panel" role="region" aria-labelledby="acc-1">
+	<h1>Σκοπός του ιστοτόπου</h1>
+	<p>
+        Ο σκοπός του ιστοτόπου είναι η δημιουργία και
+        αναπαραγωγή λιστών περιεχομένου ροής. Καθε χρήστης
+        μπορεί να δημιουργεί προφίλ, φτιαχνει δημόσιες ή 
+        ιδιωτικές λίστες και μπορεί να ακολουθεί αλλους χρήστες 
+    </p>
+    <ul>
+        <li>Οι <strong>δημόσιες</strong> λίστες είναι ορατές σε όλους</li>
+        <li>Οι <strong>ιδιωτικές</strong> λίστες είναι ορατές μόνο σε εσάς</li>
+        <li>Η αναπαραγωγή γίνεται απευθείας από τη σελίδα προφίλ σας.</li>
+    </ul>    
+    </div>
+    </div>
+
+    <main class="container">
+    <section class="accordion" id="about-accordion">
+      <div class="item">
+        <h2 class="item-title">
+        <button class="accordion-trigger" id="acc-2" aria-controls="panel-2" aria-expanded="false">
+            Εγγραφή
+        </button>
+        </h2>
+    <div id="panel-2" class="accordion-panel" role="region" aria-labelledby="acc-2">
+    <h1>Εγγραφή</h1>
+    <p>Ο χρήστης για να κάνει εγγραφή πρέπει να συμπληρώσει τα παρακάτω στοιχεία :</p>
+    <ul>    
+        <li>όνομα</li> 
+        <li>επώνυμο</li>        
+        <li>username</li>
+        <li>ισχυρό password</li> 
+        <li>email</li>
+    </ul>
+    <p> Ο χρήστης κάνοντας εγγραφή έχει πρόσβαση για τις παρακάτω λειτουργίες: </p>
+    <ul>    
+        <li>Δημιουργία και αποθήκευση λιστών ροής με ευκολία.</li>
+        <li>Σήμανση λιστών ως <strong>δημόσιες</strong> ή <strong>ιδιωτικές</strong></li>
+        <li>Ακολούθηση χρηστών και προβολή των δημόσιων λιστών τους.</li>
+        <li>Άμεση αναπαραγωγή λιστών από το προφίλ σας.</li>
+    </ul>  
+    <p> Πατήστε <a href="eggrafh.html" class="logo">εδώ</a> για εγγραφή </p>  
+    </div>
+    </div>
+    </section>
+</main>
+
+<!-- Theme toggle script -->
+<script>
+(function () {
+  var html = document.documentElement;
+  var btn  = document.getElementById('theme-toggle');
+  if (!btn) return;
+
+  btn.setAttribute('aria-pressed', String(html.getAttribute('data-theme') === 'dark'));
+
+  btn.addEventListener('click', function () {
+    var now = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    html.setAttribute('data-theme', now);
+    btn.setAttribute('aria-pressed', String(now === 'dark'));
+    localStorage.setItem('theme', now);
+  });
+})();
+</script>
+</body>
+</html>
